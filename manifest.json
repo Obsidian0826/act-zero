@@ -1,0 +1,27 @@
+{
+  "name": "第零幕 · ActZero",
+  "short_name": "第零幕",
+  "description": "纯静态快穿向 AI 文字冒险前端引擎，支持多世界存档、双 API 叙事结算与本地 IndexedDB 持久化。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0f1117",
+  "theme_color": "#0f1117",
+  "lang": "zh-CN",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%230f1117'/%3E%3Ccircle cx='96' cy='96' r='62' fill='none' stroke='%23d4a359' stroke-width='8'/%3E%3Ccircle cx='96' cy='96' r='44' fill='none' stroke='%23d4a359' stroke-opacity='0.35' stroke-width='2' stroke-dasharray='6 6'/%3E%3Cpath d='M96 36 L114 96 L96 156 L78 96 Z' fill='%23d4a359'/%3E%3Ccircle cx='96' cy='96' r='12' fill='%230f1117'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f1117'/%3E%3Ccircle cx='256' cy='256' r='164' fill='none' stroke='%23d4a359' stroke-width='20'/%3E%3Ccircle cx='256' cy='256' r='116' fill='none' stroke='%23d4a359' stroke-opacity='0.35' stroke-width='5' stroke-dasharray='14 14'/%3E%3Cpath d='M256 96 L304 256 L256 416 L208 256 Z' fill='%23d4a359'/%3E%3Ccircle cx='256' cy='256' r='30' fill='%230f1117'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
