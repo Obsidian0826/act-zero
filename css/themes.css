@@ -1,0 +1,153 @@
+/* ==========================================================================
+   第零幕 (ActZero) - 主题变量系统
+   支持 [data-theme="day"|"night"]，并预留 V2 多主题与 #custom-theme-style 挂载点
+   ========================================================================== */
+
+:root {
+  /* 排版与尺度（跨皮肤共享） */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --topbar-height: 54px;
+  --reading-max-width: 780px;
+  --page-max-width: 980px;
+
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-topbar: 40;
+  --z-backdrop: 60;
+  --z-drawer: 70;
+  --z-modal: 90;
+  --z-toast: 110;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 150ms var(--ease-out);
+  --transition-base: 240ms var(--ease-out);
+
+  /* V2 预留自定义变量覆写钩子 */
+  --custom-story-font-size: 16px;
+  --custom-story-line-height: 1.85;
+}
+
+/* --------------------------------------------------------------------------
+   夜间皮肤（默认：深曜石 + 琥珀鎏金，适合沉浸式长文阅读）
+   -------------------------------------------------------------------------- */
+:root,
+[data-theme="night"] {
+  color-scheme: dark;
+
+  --bg-app: #0f1117;
+  --bg-surface: #161922;
+  --bg-surface-2: #1d212d;
+  --bg-elevated: #232837;
+  --bg-glass: rgba(15, 17, 23, 0.86);
+  --bg-input: #12151d;
+
+  --bg-user-bubble: #1f2636;
+  --bg-assistant-card: #151821;
+  --bg-system-strip: rgba(212, 163, 89, 0.1);
+  --bg-cot: #12151e;
+  --bg-hud: rgba(22, 25, 34, 0.94);
+
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-default: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.19);
+  --border-accent: rgba(212, 163, 89, 0.42);
+
+  --text-primary: #eceef4;
+  --text-story: #e4e7ef;
+  --text-secondary: #a2a9bd;
+  --text-muted: #6f778d;
+  --text-inverse: #111319;
+
+  --accent: #d4a359;
+  --accent-hover: #e2b46c;
+  --accent-soft: rgba(212, 163, 89, 0.14);
+  --accent-text: #f0ca8b;
+
+  --accent-2: #7c98e8;
+  --accent-2-soft: rgba(124, 152, 232, 0.14);
+
+  --success: #4cc38a;
+  --success-soft: rgba(76, 195, 138, 0.14);
+  --warning: #e5a93c;
+  --warning-soft: rgba(229, 169, 60, 0.14);
+  --danger: #e56b6f;
+  --danger-soft: rgba(229, 107, 111, 0.15);
+  --info: #6ea8fe;
+  --info-soft: rgba(110, 168, 254, 0.14);
+
+  /* 世界书蓝灯（常驻）与绿灯（关键词触发）标识 */
+  --wb-blue: #5aa9ff;
+  --wb-blue-soft: rgba(90, 169, 255, 0.16);
+  --wb-green: #4cc38a;
+  --wb-green-soft: rgba(76, 195, 138, 0.16);
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.38);
+  --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.52);
+}
+
+/* --------------------------------------------------------------------------
+   昼间皮肤（温润宣纸 + 墨石青金，护眼无眩光）
+   -------------------------------------------------------------------------- */
+[data-theme="day"] {
+  color-scheme: light;
+
+  --bg-app: #f6f3ec;
+  --bg-surface: #fdfbf7;
+  --bg-surface-2: #f1ede3;
+  --bg-elevated: #ffffff;
+  --bg-glass: rgba(246, 243, 236, 0.88);
+  --bg-input: #ffffff;
+
+  --bg-user-bubble: #ebe6d9;
+  --bg-assistant-card: #fdfbf7;
+  --bg-system-strip: rgba(168, 114, 38, 0.09);
+  --bg-cot: #f3efe6;
+  --bg-hud: rgba(253, 251, 247, 0.95);
+
+  --border-subtle: rgba(36, 32, 24, 0.07);
+  --border-default: rgba(36, 32, 24, 0.13);
+  --border-strong: rgba(36, 32, 24, 0.22);
+  --border-accent: rgba(168, 114, 38, 0.42);
+
+  --text-primary: #1f1d19;
+  --text-story: #26231e;
+  --text-secondary: #5c564b;
+  --text-muted: #8a8275;
+  --text-inverse: #fdfbf7;
+
+  --accent: #a66e22;
+  --accent-hover: #8f5c18;
+  --accent-soft: rgba(166, 110, 34, 0.12);
+  --accent-text: #8c5a16;
+
+  --accent-2: #3f63b8;
+  --accent-2-soft: rgba(63, 99, 184, 0.11);
+
+  --success: #228b5b;
+  --success-soft: rgba(34, 139, 91, 0.12);
+  --warning: #b57612;
+  --warning-soft: rgba(181, 118, 18, 0.13);
+  --danger: #c63e43;
+  --danger-soft: rgba(198, 62, 67, 0.12);
+  --info: #2d6bc4;
+  --info-soft: rgba(45, 107, 196, 0.12);
+
+  --wb-blue: #256bd1;
+  --wb-blue-soft: rgba(37, 107, 209, 0.13);
+  --wb-green: #1f8a58;
+  --wb-green-soft: rgba(31, 138, 88, 0.13);
+
+  --shadow-sm: 0 2px 8px rgba(36, 32, 24, 0.06);
+  --shadow-md: 0 8px 22px rgba(36, 32, 24, 0.1);
+  --shadow-lg: 0 18px 40px rgba(36, 32, 24, 0.16);
+}
