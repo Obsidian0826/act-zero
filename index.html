@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="night">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f1117" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="第零幕" />
+  <meta name="description" content="第零幕（ActZero）— 纯静态快穿向 AI 文字冒险引擎" />
+  <title>第零幕 · ActZero</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23121520'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23d4a359' stroke-width='3'/%3E%3Cpath d='M32 14 L38 32 L32 50 L26 32 Z' fill='%23d4a359'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23121520'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./css/themes.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/play.css" />
+  <!-- V2 预留自定义 CSS 挂载点 -->
+  <style id="custom-theme-style"></style>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- 顶部导航栏 -->
+    <header id="topbar" class="topbar">
+      <div class="topbar-left">
+        <button id="btn-drawer-toggle" class="btn-icon" type="button" aria-label="打开主菜单" title="主菜单">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <button id="btn-topbar-back" class="btn-icon hidden" type="button" aria-label="返回" title="返回">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <div class="topbar-center">
+        <h1 id="topbar-title" class="topbar-title">第零幕</h1>
+        <span id="topbar-subtitle" class="topbar-subtitle hidden"></span>
+      </div>
+
+      <div id="topbar-actions" class="topbar-right"></div>
+    </header>
+
+    <!-- 左侧主导航抽屉 -->
+    <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+    <aside id="nav-drawer" class="nav-drawer" aria-label="主导航" aria-hidden="true">
+      <div class="drawer-header">
+        <div class="brand-lockup">
+          <span class="brand-emblem" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+              <rect width="32" height="32" rx="8" fill="currentColor" fill-opacity="0.12"></rect>
+              <circle cx="16" cy="16" r="10" stroke="currentColor" stroke-width="1.8"></circle>
+              <path d="M16 7 L19.2 16 L16 25 L12.8 16 Z" fill="currentColor"></path>
+              <circle cx="16" cy="16" r="2.2" fill="var(--bg-surface)"></circle>
+            </svg>
+          </span>
+          <div class="brand-text">
+            <span class="brand-name">第零幕</span>
+            <span class="brand-sub">ActZero · V1</span>
+          </div>
+        </div>
+        <button id="btn-drawer-close" class="btn-icon" type="button" aria-label="关闭菜单">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="drawer-nav" id="drawer-nav">
+        <a href="#/hub" class="drawer-link" data-route="hub">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+          </svg>
+          <span>快穿大厅</span>
+        </a>
+        <a href="#/play" class="drawer-link" data-route="play">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          <span>当前位面</span>
+          <span id="drawer-active-badge" class="badge badge-accent hidden">进行中</span>
+        </a>
+        <a href="#/archives" class="drawer-link" data-route="archives">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          <span>位面档案</span>
+        </a>
+        <a href="#/library" class="drawer-link" data-route="library">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="6" rx="2"></rect>
+            <rect x="3" y="14" width="18" height="6" rx="2"></rect>
+            <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            <line x1="7" y1="17" x2="7.01" y2="17"></line>
+          </svg>
+          <span>资产总库</span>
+        </a>
+        <a href="#/settings" class="drawer-link" data-route="settings">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>接口与设置</span>
+        </a>
+      </nav>
+
+      <div class="drawer-footer">
+        <div id="drawer-api-status" class="drawer-status">
+          <span class="status-dot"></span>
+          <span class="drawer-status-text">未配置主 API</span>
+        </div>
+        <button id="btn-drawer-theme" class="btn btn-secondary btn-sm btn-block" type="button">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="drawer-theme-label">切换昼间皮肤</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- 主视图挂载区 -->
+    <main id="view-root" class="view-root" tabindex="-1"></main>
+
+    <!-- 右侧独立档案抽屉（游玩页快捷拉出） -->
+    <div id="archive-drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+    <aside id="archive-drawer" class="side-panel" aria-label="位面档案抽屉" aria-hidden="true">
+      <div class="side-panel-header">
+        <div class="row gap-sm">
+          <h2 class="side-panel-title">位面档案</h2>
+          <a id="btn-archive-fullpage" href="#/archives" class="btn btn-ghost btn-xs">全屏展开</a>
+        </div>
+        <button id="btn-archive-drawer-close" class="btn-icon" type="button" aria-label="关闭档案抽屉">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div id="archive-drawer-body" class="side-panel-body"></div>
+    </aside>
+
+    <!-- 全局模态框宿主 -->
+    <div id="modal-root" class="modal-root" aria-hidden="true"></div>
+
+    <!-- 悬浮 Toast 宿主 -->
+    <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
